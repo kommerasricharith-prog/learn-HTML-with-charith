@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Charith Coding Hub</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+background:yellow;
+padding:15px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:black;
+}
+
+.logo span{
+color:red;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+}
+
+nav a{
+text-decoration:none;
+color:black;
+margin:10px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:red;
+}
+
+/* HERO */
+
+.hero{
+padding:90px 20px;
+text-align:center;
+background:linear-gradient(to right,#000000,#1a1a1a);
+}
+
+.hero h1{
+font-size:45px;
+color:yellow;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.8;
+max-width:850px;
+margin:auto;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+padding:60px 5%;
+}
+
+.dashboard-title{
+text-align:center;
+font-size:40px;
+color:yellow;
+margin-bottom:15px;
+}
+
+.dashboard-sub{
+text-align:center;
+font-size:18px;
+margin-bottom:40px;
+line-height:1.7;
+}
+
+/* CARDS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.card{
+background:#111;
+border:2px solid yellow;
+padding:25px;
+border-radius:20px;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 20px yellow;
+}
+
+.card h2{
+color:yellow;
+margin-bottom:15px;
+}
+
+.card p{
+line-height:1.7;
+}
+
+/* BUTTON */
+
+.learn-btn{
+display:block;
+width:fit-content;
+margin:40px auto;
+padding:16px 35px;
+background:yellow;
+color:black;
+font-weight:bold;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.learn-btn:hover{
+background:white;
+transform:scale(1.05);
+}
+
+/* POPUP FORM */
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:9999;
+}
+
+.popup-content{
+background:#111;
+padding:30px;
+border-radius:20px;
+width:100%;
+max-width:420px;
+border:2px solid yellow;
+}
+
+.popup-content h2{
+text-align:center;
+color:yellow;
+margin-bottom:20px;
+}
+
+.popup-content input{
+width:100%;
+padding:14px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+.popup-content button{
+width:100%;
+padding:14px;
+background:yellow;
+color:black;
+font-weight:bold;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-top:15px;
+}
+
+/* NOTES POPUP */
+
+.notes-popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.97);
+z-index:99999;
+overflow-y:auto;
+padding:20px;
+}
+
+.notes-content{
+background:#111;
+max-width:950px;
+margin:auto;
+padding:30px;
+border-radius:20px;
+border:3px solid yellow;
+line-height:2;
+}
+
+.notes-content h1,
+.notes-content h2{
+color:yellow;
+margin-bottom:15px;
+}
+
+.notes-content ul{
+padding-left:20px;
+}
+
+.notes-content pre{
+background:black;
+padding:15px;
+border-radius:10px;
+overflow:auto;
+color:#00ff99;
+margin-top:15px;
+}
+
+.close-btn{
+float:right;
+font-size:30px;
+cursor:pointer;
+color:red;
+}
+
+/* PROJECTS */
+
+.projects{
+padding:60px 5%;
+}
+
+.projects h1{
+text-align:center;
+color:yellow;
+margin-bottom:40px;
+font-size:38px;
+}
+
+.project-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.project-card{
+background:#111;
+padding:25px;
+border-radius:20px;
+border:2px solid yellow;
+cursor:pointer;
+transition:0.4s;
+}
+
+.project-card:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px yellow;
+}
+
+.project-card h2{
+color:yellow;
+margin-bottom:10px;
+}
+
+/* FUTURE */
+
+.future{
+padding:60px 5%;
+background:#111;
+text-align:center;
+}
+
+.future h1{
+color:yellow;
+margin-bottom:25px;
+font-size:38px;
+}
+
+.future p{
+font-size:18px;
+line-height:2;
+max-width:1000px;
+margin:auto;
+}
+
+/* CONTACT */
+
+.contact{
+padding:60px 5%;
+text-align:center;
+}
+
+.contact h1{
+color:yellow;
+margin-bottom:25px;
+font-size:38px;
+}
+
+.contact p{
+font-size:18px;
+line-height:2;
+}
+
+.contact a{
+color:yellow;
+text-decoration:none;
+}
+
+/* YOUTUBE */
+
+.youtube{
+padding:50px 5%;
+text-align:center;
+}
+
+.youtube h1{
+color:yellow;
+margin-bottom:25px;
+}
+
+.youtube a{
+display:inline-block;
+padding:15px 30px;
+background:yellow;
+color:black;
+text-decoration:none;
+font-weight:bold;
+border-radius:40px;
+}
+
+/* FOOTER */
+
+footer{
+background:yellow;
+padding:20px;
+color:black;
+font-weight:bold;
+text-align:center;
+margin-top:30px;
+line-height:1.8;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:32px;
+}
+
+.dashboard-title,
+.projects h1,
+.future h1,
+.contact h1{
+font-size:28px;
+}
+
+.hero p,
+.dashboard-sub,
+.future p,
+.contact p{
+font-size:16px;
+}
+
+header{
+flex-direction:column;
+gap:10px;
+text-align:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+💻 <span>Charith</span> Coding Hub
+</div>
+
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#projects">Projects</a>
+<a href="#future">Future</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Learn HTML Easily 🚀</h1>
+
+<p>
+Build websites, create projects and become a frontend web developer using HTML.
+</p>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="dashboard" id="dashboard">
+
+<h1 class="dashboard-title">
+Welcome To Hyper Text Markup Language Hub
+</h1>
+
+<p class="dashboard-sub">
+Where you can learn HTML from basics to advanced and build real world projects.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h2>📘 HTML Basics</h2>
+<p>
+Learn headings, paragraphs, links, images, forms, tables and all important tags.
+</p>
+</div>
+
+<div class="card">
+<h2>🌐 Website Building</h2>
+<p>
+Create responsive websites using HTML and real projects.
+</p>
+</div>
+
+<div class="card">
+<h2>🚀 Grow With HTML</h2>
+<p>
+Start with HTML and become a frontend developer.
+</p>
+</div>
+
+<div class="card">
+<h2>🛠 Practice Projects</h2>
+<p>
+Build dashboards, invoices, travel sites and portfolios.
+</p>
+</div>
+
+</div>
+
+<button class="learn-btn" onclick="openPopup()">
+For Learning HTML Click Here
+</button>
+
+</section>
+
+<!-- FORM POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h2>Join HTML Learning</h2>
+
+<input type="text" id="name" placeholder="Enter Your Name">
+
+<input type="number" id="age" placeholder="Enter Your Age">
+
+<input type="email" id="email" placeholder="Enter Your Email">
+
+<input type="number" id="phone" placeholder="Enter Your Phone Number">
+
+<input type="password" id="password" placeholder="Create Password">
+
+<button onclick="openHTMLNotes()">
+Start Learning
+</button>
+
+</div>
+
+</div>
+
+<!-- NOTES POPUP -->
+
+<div id="htmlNotes" class="notes-popup">
+
+<div class="notes-content">
+
+<span class="close-btn" onclick="closeHTMLNotes()">
+✖
+</span>
+
+<h1>📘 HTML Basics From A to Z</h1>
+
+<h2>What is HTML?</h2>
+
+<p>
+HTML stands for HyperText Markup Language.
+</p>
+
+<ul>
+<li>HyperText → Text that links to other pages.</li>
+<li>Markup Language → Uses tags to structure content.</li>
+<li>HTML is the foundation of every website.</li>
+</ul>
+
+<h2>Why HTML is Used?</h2>
+
+<ul>
+<li>Create web pages</li>
+<li>Display text, images and videos</li>
+<li>Build forms</li>
+<li>Create buttons and links</li>
+<li>Organize website content</li>
+<li>Build layouts</li>
+</ul>
+
+<h2>Basic HTML Structure</h2>
+
+<pre>
+&lt;!DOCTYPE html&gt;
+
+&lt;html&gt;
+
+&lt;head&gt;
+&lt;title&gt;My Website&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+</pre>
+
+<h2>Heading Tags</h2>
+
+<pre>
+&lt;h1&gt;Big Heading&lt;/h1&gt;
+
+&lt;h2&gt;Medium Heading&lt;/h2&gt;
+
+&lt;h3&gt;Small Heading&lt;/h3&gt;
+</pre>
+
+<h2>Paragraph Tag</h2>
+
+<pre>
+&lt;p&gt;This is paragraph.&lt;/p&gt;
+</pre>
+
+<h2>Image Tag</h2>
+
+<pre>
+&lt;img src="image.jpg" width="200"&gt;
+</pre>
+
+<h2>Link Tag</h2>
+
+<pre>
+&lt;a href="https://google.com"&gt;
+Open Google
+&lt;/a&gt;
+</pre>
+
+<h2>Button Tag</h2>
+
+<pre>
+&lt;button&gt;Click Me&lt;/button&gt;
+</pre>
+
+<h2>Advantages of HTML</h2>
+
+<ul>
+<li>Easy to learn</li>
+<li>Free</li>
+<li>Fast</li>
+<li>Beginner friendly</li>
+</ul>
+
+<h2>HTML + CSS + JavaScript</h2>
+
+<p>
+HTML → Structure
+<br><br>
+CSS → Design
+<br><br>
+JavaScript → Functionality
+</p>
+
+<br>
+
+<h2>💻 Charith Software Solutions</h2>
+
+</div>
+
+</div>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+
+<h1>Completed Projects Through HTML</h1>
+
+<div class="project-grid">
+
+<div class="project-card" onclick="openProject('currency.html')">
+<h2>💱 Currency Converter</h2>
+<p>Click to open project</p>
+</div>
+
+<div class="project-card" onclick="openProject('invoice.html')">
+<h2>🧾 Invoice Generator</h2>
+<p>Click to open project</p>
+</div>
+
+<div class="project-card" onclick="openProject('travel1.html')">
+<h2>🚌 Travel Website</h2>
+<p>Click to open project</p>
+</div>
+
+<div class="project-card" onclick="openProject('persnol web.html')">
+<h2>🌐 Personal Portfolio</h2>
+<p>Click to open project</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FUTURE -->
+
+<section class="future" id="future">
+
+<h1>How HTML Will Help You In Future</h1>
+
+<p>
+✅ HTML helps you build websites and web apps.
+<br><br>
+✅ You can become a frontend web developer.
+<br><br>
+✅ You can create business websites and earn money.
+<br><br>
+✅ HTML is useful for freelancing and software jobs.
+<br><br>
+✅ HTML is the first step for learning CSS, JavaScript and React.
+</p>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h1>Join With Me 🚀</h1>
+
+<p>
+If you want to create projects like this using HTML and want to join with me just mail:
+</p>
+
+<br>
+
+<p>
+📧 
+<a href="mailto:kommerasripad@gmail.com">
+kommerasripad@gmail.com
+</a>
+</p>
+
+<p>
+📧 
+<a href="mailto:kommerasricharith@gmail.com">
+kommerasricharith@gmail.com
+</a>
+</p>
+
+</section>
+
+<!-- YOUTUBE -->
+
+<section class="youtube">
+
+<h1>Subscribe My YouTube Channel 🎥</h1>
+
+<a href="https://www.youtube.com/@SHIVASAIENTERTAINMENTCHANNEL" target="_blank">
+Open Shiva Sai Entertainment Channel
+</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<marquee>
+📚 Learn HTML Free Of Cost With Live Classes | Contact: 9490561388 🚀
+</marquee>
+
+<br>
+
+💻 Charith Software Solutions
+
+</footer>
+
+<script>
+
+function openPopup(){
+document.getElementById("popup").style.display="flex";
+}
+
+function openHTMLNotes(){
+
+let name=document.getElementById("name").value;
+let age=document.getElementById("age").value;
+let email=document.getElementById("email").value;
+let phone=document.getElementById("phone").value;
+let password=document.getElementById("password").value;
+
+if(name=="" || age=="" || email=="" || phone=="" || password==""){
+alert("Please Fill All Details");
+return;
+}
+
+document.getElementById("popup").style.display="none";
+
+document.getElementById("htmlNotes").style.display="block";
+}
+
+function closeHTMLNotes(){
+document.getElementById("htmlNotes").style.display="none";
+}
+
+function openProject(file){
+window.open(file,'_blank');
+}
+
+</script>
+
+</body>
+</html>
